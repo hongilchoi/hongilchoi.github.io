@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>밥플래닛 리뷰작성</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #E6E6E6;
+            color: #000000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: #38C75F;
+            color: #FFFFFF;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #E6E6E6;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        main {
+            width: 1200px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .shop-title {
+            align-self: flex-start;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-left: 110px;
+        }
+
+        .body-wrap {
+            display: flex;
+            gap: 25px;
+            width: 980px;
+            align-items: flex-start;
+        }
+
+        .left-box {
+            width: 730px;
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            gap: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .input-area {
+            width: 440px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .in-title {
+            width: 100%;
+            height: 45px;
+            background-color: #DEDEDE;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #555555;
+        }
+
+        .in-content {
+            width: 100%;
+            height: 380px;
+            background-color: #DEDEDE;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #555555;
+            resize: none;
+        }
+
+        .guide-area {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .star-line {
+            font-size: 2.2rem;
+            color: #DEDEDE;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .txt-guide {
+            font-size: 0.75rem;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .pic-box {
+            width: 100%;
+            height: 240px;
+            background-color: #DEDEDE;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #777777;
+            position: relative;
+        }
+
+        .pic-btn {
+            background-color: #777777;
+            color: #DEDEDE;
+            border: none;
+            padding: 3px 8px;
+            font-size: 0.7rem;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .pic-txt {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .pic-icon {
+            font-size: 3rem;
+            color: #B0B0B0;
+        }
+
+        .right-box {
+            width: 225px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .keyword-label {
+            display: inline-block;
+            background-color: #FFFFFF;
+            color: #000000;
+            padding: 8px 14px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            user-select: none;
+        }
+
+        .keyword-label.checked::before {
+            content: '✓ ';
+            color: #38C75F;
+            font-weight: bold;
+        }
+
+        .keyword-blank {
+            display: inline-block;
+            width: 90px;
+            height: 32px;
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-wrap {
+            margin-top: 35px;
+            display: flex;
+            gap: 50px;
+            width: 980px;
+            justify-content: center;
+        }
+
+        .btn-cancel {
+            background-color: #888888;
+            color: #FFFFFF;
+            border: none;
+            width: 130px;
+            padding: 12px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 15px;
+        }
+
+        .btn-submit {
+            background-color: #38C75F;
+            color: #FFFFFF;
+            border: none;
+            width: 130px;
+            padding: 12px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 15px;
+        }
+
+        .btns{
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+
+    <a href="main.html"><div class="logo"><img src="img/logo.png" style="height: 50px; vertical-align: middle;">밥풀래닛</div></a>
+    <ul class="menu">
+        <li><a>로그인</a></li>
+        <li><a>회원가입</a></li>
+    </ul>
+</header>
+
+<main>
+    <h1 class="shop-title">홍일 김치찌개</h1>
+
+    <div class="body-wrap">
+        <div class="left-box">
+            <div class="input-area">
+                <input type="text" class="in-title" placeholder="제목을 입력하세요">
+                <textarea class="in-content" placeholder="내용을 입력하세요"></textarea>
+            </div>
+
+            <div class="guide-area">
+                <div class="star-line">★★★★★</div>
+                <p class="txt-guide">
+                    • 별점4점 이상은 사진1장 이상, 5점은 사진2장과 30자 이상의 내용이 필요합니다.<br><br>
+                    • 별점2점 이하는 20자 이상의 내용이, 1점은 사진1장과 30자 이상의 내용이 필요합니다.
+                </p>
+                <div class="pic-box">
+                    <button class="pic-btn">내 PC</button>
+                    <span class="pic-txt">사진을 추가 해주세요</span>
+                    <span class="pic-icon">⊞</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-box">
+            <div class="keyword-label checked">맛있어요</div>
+            <div class="keyword-label">친절해요</div>
+            <div class="keyword-label checked">음식이 빨리 나와요</div>
+            <div class="keyword-label">재방문</div>
+
+            <span class="keyword-blank" style="width: 110px;"></span>
+            <span class="keyword-blank" style="width: 80px;"></span>
+
+            <div class="keyword-label">맛있어요</div>
+            <span class="keyword-blank" style="width: 110px;"></span>
+
+            <div class="keyword-label">평범해요</div>
+            <span class="keyword-blank" style="width: 110px;"></span>
+            <span class="keyword-blank" style="width: 120px;"></span>
+
+            <div class="keyword-label">불친절해요.</div>
+            <div class="keyword-label">웨이팅 길어요</div>
+            <span class="keyword-blank" style="width: 110px;"></span>
+            <span class="keyword-blank" style="width: 80px;"></span>
+        </div>
+    </div>
+
+    <div class="btn-wrap">
+        <a href="kimch.html"><button class="btn-cancel btns">취소</button></a>
+        <a href="kimch.html"><button class="btn-submit btns">등록</button></a>
+    </div>
+</main>
+
+</body>
+</html>
